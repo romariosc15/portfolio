@@ -159,6 +159,25 @@ test('the navigation marks the section in view as current', async ({ page }) => 
   }
 });
 
+test('section content fades in once when scrolled into view', async ({ page }) => {
+  // The suite runs with reduced motion, where content is never hidden or animated.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  const card = page.locator('.contact-card').first();
+  const opacity = () => card.evaluate((element) => Number(getComputedStyle(element).opacity));
+  expect(await opacity()).toBe(0);
+  await card.scrollIntoViewIfNeeded();
+  await expect.poll(opacity).toBe(1);
+  // Scrolling away and back does not hide it again.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  expect(await opacity()).toBe(1);
+});
+
+test('content stays visible with reduced motion', async ({ page }) => {
+  const card = page.locator('.contact-card').first();
+  expect(await card.evaluate((element) => getComputedStyle(element).opacity)).toBe('1');
+});
+
 test('the mobile menu opens, navigates and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   // The label switches between "Open menu" and "Close menu" with the menu state.

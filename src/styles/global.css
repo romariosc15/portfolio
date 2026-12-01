@@ -484,6 +484,42 @@ h2 {
   border-left: 9px solid currentColor;
   border-block: 5px solid transparent;
 }
+/* Scroll reveal (see interactions.ts). A keyframe animation, not a transition, so it never
+   overrides the hover and state transitions these elements already have. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready
+    :is(
+      .section-head,
+      .experience-aside,
+      .stat-card,
+      .timeline-item,
+      .project-rail,
+      .work-footer,
+      .capability-card,
+      .edu-card,
+      .contact .eyebrow,
+      .contact-title,
+      .contact-lead,
+      .contact-email,
+      .contact-card
+    ):not(.is-revealed) {
+    opacity: 0;
+  }
+  .reveal-ready .is-revealed {
+    animation: reveal 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--reveal-order, 0) * 80ms);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   /* Nothing moves, so there is nothing to pause. */
   .motion-control {
