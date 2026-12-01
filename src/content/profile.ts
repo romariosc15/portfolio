@@ -9,8 +9,9 @@ export const profile = {
   timeZone: 'America/Lima',
   timeZoneLabel: 'PET · UTC−5',
   cv: '/Jaime_Sarmiento_CV_EN_2026.pdf',
-  // Placeholder availability copy. Confirm before publishing.
-  availability: 'Open to remote conversations',
+  // Short status for the hero chip; the contact card adds the detail.
+  availability: 'Open to frontend roles',
+  availabilityDetail: 'Full-time or part-time, remote',
 };
 
 export interface Job {

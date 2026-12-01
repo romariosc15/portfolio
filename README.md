@@ -58,8 +58,7 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 - `src/content/profile.ts`: CV information, highlights, skills, education, languages and contact details.
 - `src/content/profile.ts` also holds the courses and certifications, taken from LinkedIn.
-- `src/content/projects.ts`: Chapa11, Inti Reserve and Ranti Store (real, in development, with screenshots of the running apps) and one sample project marked “Sample”.
-- The availability line and the sample project are placeholders to replace before publishing.
+- `src/content/projects.ts`: Chapa11, Inti Reserve and Ranti Store, all in development, with screenshots of the running apps. A project can still be flagged `sample: true`, which labels its card “Sample”.
 - `public/og-image.png`: the 1200×630 social preview image.
 - `public/Jaime_Sarmiento_CV_EN_2026.pdf`: the original English CV supplied by the user.
 
@@ -69,7 +68,7 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 ## Before publication
 
-Replace the sample project and the availability line, review the copy, and confirm the current employment information. The Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public. Hosting and deployment are not configured.
+Review the copy and confirm the current employment information. The Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public. Hosting and deployment are not configured.
 
 ## Search engines and social previews
 
