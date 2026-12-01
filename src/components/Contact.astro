@@ -1,0 +1,72 @@
+---
+import { profile } from '../content/profile';
+const year = new Date().getFullYear();
+---
+
+<section id="contact" class="band band-dark contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-title" class="contact-title">
+      Let’s build something <em>together.</em>
+    </h2>
+    <p class="contact-lead">
+      Have a role, a project or a question? Write to me and I’ll get back to you within a couple of
+      working days.
+    </p>
+    <a class="contact-email" href={`mailto:${profile.email}`}>
+      {profile.email}
+      <span class="pill-icon" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+    <dl class="contact-grid">
+      <div class="contact-card">
+        <dt>LinkedIn</dt>
+        <dd>
+          <a href={profile.linkedin}>
+            in/romariosarmiento <span aria-hidden="true">↗</span>
+          </a>
+        </dd>
+      </div>
+      <div class="contact-card">
+        <dt>GitHub</dt>
+        <dd>
+          <a href={profile.github}>
+            @romariosc15 <span aria-hidden="true">↗</span>
+          </a>
+        </dd>
+      </div>
+      <div class="contact-card">
+        <dt>Based in</dt>
+        <dd>{profile.city}</dd>
+      </div>
+      <div class="contact-card">
+        <dt>Time zone</dt>
+        <dd>
+          {profile.timeZoneLabel}
+          <span class="local-time" data-local-time data-zone={profile.timeZone} hidden></span>
+        </dd>
+      </div>
+      <div class="contact-card">
+        <dt>Availability</dt>
+        <dd>{profile.availability}</dd>
+      </div>
+      <div class="contact-card">
+        <dt>Résumé</dt>
+        <dd>
+          <a href={profile.cv} download>
+            CV · PDF, English <span aria-hidden="true">↓</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+  <footer class="footer wrap">
+    <div class="footer-bottom">
+      <p>© {year} Jaime Sarmiento. Built with Astro and CSS.</p>
+      <a href="#home">
+        Back to top <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </footer>
+</section>

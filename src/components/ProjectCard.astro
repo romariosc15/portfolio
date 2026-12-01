@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../content/projects';
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<article
+  id={project.id}
+  class:list={['project-card', `tone-${project.tone}`, { 'is-featured': !project.sample }]}
+>
+  <button
+    type="button"
+    class="project-button"
+    data-project
+    data-title={project.title}
+    data-description={project.description}
+    data-tools={project.tools.join(' · ')}
+    data-url={project.repository}
+  >
+    <span class="project-cover">
+      {project.image ? (
+        <Image
+          src={project.image}
+          alt=""
+          widths={[480, 960]}
+          sizes="(max-width: 700px) 80vw, 520px"
+          loading="lazy"
+        />
+      ) : (
+        <span class="cover-pattern" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+      )}
+    </span>
+    <span class:list={['project-badge', { 'is-real': !project.sample }]}>
+      {project.sample ? 'Sample' : 'In development'}
+    </span>
+    <span class="project-arrow" aria-hidden="true">
+      ↗
+    </span>
+    <span class="project-info">
+      <span class="project-title">{project.title}</span>
+      <span id={`${project.id}-meta`} class="project-meta">
+        {project.year} · {project.category}
+      </span>
+    </span>
+  </button>
+</article>

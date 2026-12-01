@@ -1,0 +1,64 @@
+---
+import { experience } from '../content/profile';
+const tones = ['blue', 'yellow', 'green', 'coral', 'violet'];
+const first = experience[0];
+---
+
+<section id="experience" class="experience wrap" aria-labelledby="experience-title">
+  <div class="experience-aside">
+    <p class="eyebrow">Experience · keep scrolling</p>
+    <h2 id="experience-title">
+      Where I’ve <em>worked.</em>
+    </h2>
+    <div class="experience-focus tone-blue" aria-hidden="true" data-experience-focus>
+      <span class="focus-number" data-focus-number>
+        01.
+      </span>
+      <span class="focus-company" data-focus-company>
+        {first.company}
+      </span>
+      <span class="focus-period" data-focus-period>
+        {first.period}
+      </span>
+      <span class="focus-dots">
+        {experience.map((_, index) => (
+          <i class:list={[`tone-${tones[index]}`, { 'is-on': index === 0 }]} />
+        ))}
+      </span>
+    </div>
+  </div>
+  <ol class="timeline">
+    {experience.map((job, index) => (
+      <li
+        class:list={['timeline-item', `tone-${tones[index]}`, { 'is-active': index === 0 }]}
+        data-job
+        data-number={`${String(index + 1).padStart(2, '0')}.`}
+        data-company={job.company}
+        data-period={job.period}
+        data-tone={tones[index]}
+      >
+        <p class="timeline-meta">
+          <span class="timeline-number">{String(index + 1).padStart(2, '0')}.</span>
+          <time datetime={job.start}>{job.period.split(' — ')[0]}</time>
+          {' — '}
+          {job.end ? <time datetime={job.end}>{job.period.split(' — ')[1]}</time> : 'Present'}
+          <span class="timeline-location">{` · ${job.location}`}</span>
+        </p>
+        <h3>
+          {job.role} <span class="timeline-company">at {job.company}</span>
+        </h3>
+        <p class="timeline-summary">{job.summary}</p>
+        <ul class="timeline-points">
+          {job.highlights.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+        <ul class="tag-list" aria-label={`Technologies at ${job.company}`}>
+          {job.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</section>

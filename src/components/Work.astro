@@ -1,0 +1,75 @@
+---
+import { profile } from '../content/profile';
+import { projects } from '../content/projects';
+import ProjectCard from './ProjectCard.astro';
+---
+
+<section id="work" class="band band-stripes work" aria-labelledby="work-title">
+  <div class="wrap section-head section-head-split">
+    <div>
+      <p class="eyebrow">Projects</p>
+      <h2 id="work-title">
+        The work speaks louder than the <em>CV.</em>
+      </h2>
+    </div>
+    <p class="section-note">
+      Personal and professional work. Cards marked “Sample” are placeholders while I prepare more
+      case studies.
+    </p>
+  </div>
+  <div
+    id="project-rail"
+    class="project-rail"
+    role="region"
+    aria-label="Projects"
+    tabindex="0"
+    data-carousel
+  >
+    <ul class="project-list">
+      {projects.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="wrap work-footer">
+    <!-- Controls stay hidden until the script runs; without it the rail still scrolls natively. -->
+    <div class="carousel-controls" data-carousel-controls hidden>
+      <button
+        class="carousel-button"
+        type="button"
+        aria-controls="project-rail"
+        aria-label="Previous project"
+        data-carousel-previous
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        class="carousel-button"
+        type="button"
+        aria-controls="project-rail"
+        aria-label="Next project"
+        data-carousel-next
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+      <p class="carousel-status" aria-live="polite">
+        <span class="sr-only">Project</span>
+        <span data-carousel-current>1</span>
+        <span aria-hidden="true"> / </span>
+        <span class="sr-only">of</span>
+        {projects.length}
+      </p>
+      <span class="carousel-progress" aria-hidden="true">
+        <span data-carousel-progress></span>
+      </span>
+    </div>
+    <a class="pill pill-light" href={profile.github}>
+      More on GitHub{' '}
+      <span class="pill-icon" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+const links = [
+  { href: '#experience', label: 'Experience' },
+  { href: '#work', label: 'Work' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#education', label: 'Education' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="header-bar">
+    <a class="wordmark" href="#home" aria-label="Jaime Sarmiento, home">
+      Jaime<span aria-hidden="true">.</span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <ul id="main-menu" data-menu>
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+        <li class="menu-contact">
+          <a href="#contact">Contact</a>
+        </li>
+      </ul>
+    </nav>
+    <a class="pill pill-dark header-cta" href="#contact">
+      Let’s talk{' '}
+      <span class="pill-icon" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-controls="main-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+      data-menu-toggle
+    >
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>

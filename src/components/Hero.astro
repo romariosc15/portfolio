@@ -1,0 +1,53 @@
+---
+import { profile, stack } from '../content/profile';
+---
+
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <span class="float-shape shape-ring" aria-hidden="true"></span>
+  <span class="float-shape shape-pill" aria-hidden="true"></span>
+  <span class="float-shape shape-star" aria-hidden="true">
+    ✦
+  </span>
+  <div class="wrap hero-inner">
+    <p class="status-chip">
+      <span class="status-dot" aria-hidden="true"></span>
+      {profile.availability}
+    </p>
+    <h1 id="hero-title">
+      I’m Jaime, a frontend developer who builds <em>thoughtful</em> interfaces.
+    </h1>
+    <p class="hero-lead">
+      Six years turning designs into accessible, reliable products with Vue, Nuxt and TypeScript,
+      for remote teams at Globant, Intive and Oktana. Based in {profile.city}.
+    </p>
+    <div class="hero-actions">
+      <a class="pill pill-dark" href="#contact">
+        Contact me{' '}
+        <span class="pill-icon" aria-hidden="true">
+          ↗
+        </span>
+      </a>
+      <a class="pill pill-light" href={profile.cv} download>
+        Download CV{' '}
+        <span class="pill-icon" aria-hidden="true">
+          ↓
+        </span>
+        <span class="sr-only">(PDF, English)</span>
+      </a>
+    </div>
+  </div>
+  <div class="marquee">
+    <ul class="marquee-track" aria-label="Technologies I work with">
+      {[...stack, ...stack].map((item, index) => (
+        <li aria-hidden={index >= stack.length ? 'true' : undefined}>{item}</li>
+      ))}
+    </ul>
+  </div>
+  <!-- WCAG 2.2.2: looping motion needs a pause control. Shown once the script can run it. -->
+  <div class="wrap motion-control">
+    <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle hidden>
+      <span class="motion-icon" aria-hidden="true"></span>
+      Pause animations
+    </button>
+  </div>
+</section>

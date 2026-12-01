@@ -1,0 +1,62 @@
+---
+import { courses, education, languages, learning } from '../content/profile';
+const monthYear = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const formatIssued = (issued: string) => monthYear.format(new Date(`${issued}-01T00:00:00Z`));
+---
+
+<section id="education" class="education wrap" aria-labelledby="education-title">
+  <div class="section-head">
+    <p class="eyebrow">Education &amp; learning</p>
+    <h2 id="education-title">
+      Still a <em>student</em> of the craft.
+    </h2>
+  </div>
+  <!-- Two aligned rows on wide screens: degree + courses, then right now + languages. -->
+  <div class="education-grid">
+    <article class="edu-card edu-degree tone-blue">
+      <p class="edu-kicker">Degree · {education.period}</p>
+      <h3>{education.degree}</h3>
+      <p class="edu-school">{education.school}</p>
+      <p class="edu-place">{education.location}</p>
+      <span class="edu-mark" aria-hidden="true">
+        🎓
+      </span>
+    </article>
+    <article class="edu-card">
+      <h3 class="edu-heading">Courses &amp; certifications</h3>
+      <ul class="edu-list">
+        {courses.map((course) => (
+          <li>
+            <span lang={course.lang}>{course.title}</span>
+            <span class="edu-list-meta">
+              {course.issuer}, <time datetime={course.issued}>{formatIssued(course.issued)}</time>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </article>
+    <article class="edu-card edu-now tone-yellow">
+      <h3 class="edu-heading">Right now</h3>
+      <ul class="now-list">
+        {learning.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </article>
+    <article class="edu-card">
+      <h3 class="edu-heading">Languages</h3>
+      <ul class="edu-list">
+        {languages.map((language) => (
+          <li>
+            <span>{language.name}</span>
+            <span class="edu-list-meta">{language.level}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  </div>
+</section>

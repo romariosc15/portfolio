@@ -1,0 +1,25 @@
+---
+import { highlights } from '../content/profile';
+---
+
+<section class="band band-dark" aria-labelledby="highlights-title">
+  <div class="wrap">
+    <div class="section-head section-head-split">
+      <div>
+        <p class="eyebrow">The numbers behind the work</p>
+        <h2 id="highlights-title">
+          Years of shipping, built for <em>people.</em>
+        </h2>
+      </div>
+      <p class="section-note">From a local agency in Ilo to distributed product teams.</p>
+    </div>
+    <ul class="stat-grid">
+      {highlights.map((item) => (
+        <li class:list={['stat-card', `tone-${item.tone}`]}>
+          <span class="stat-value">{item.value}</span>
+          <span class="stat-label">{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
