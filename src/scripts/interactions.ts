@@ -6,6 +6,50 @@ const updateHeader = () => header?.classList.toggle('is-scrolled', window.scroll
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 
+// Scroll reveal: section content fades and rises into place once, the first time it enters the
+// viewport. Content is only hidden after this script runs (html.reveal-ready), so it stays
+// visible without JavaScript, and CSS skips it all with reduced motion. The hero is left out so
+// the first screen paints immediately.
+const revealTargets = [
+  ...document.querySelectorAll<HTMLElement>(
+    [
+      '.section-head',
+      '.experience-aside',
+      '.stat-card',
+      '.timeline-item',
+      '.project-rail',
+      '.work-footer',
+      '.capability-card',
+      '.edu-card',
+      '.contact .eyebrow',
+      '.contact-title',
+      '.contact-lead',
+      '.contact-email',
+      '.contact-card',
+    ].join(', '),
+  ),
+];
+if (revealTargets.length && 'IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      // Elements that enter together, such as a row of cards, follow one another in page order.
+      // An element that enters alone starts at once.
+      const entering = entries
+        .filter((entry) => entry.isIntersecting)
+        .map((entry) => entry.target as HTMLElement)
+        .sort((a, b) => revealTargets.indexOf(a) - revealTargets.indexOf(b));
+      entering.forEach((target, order) => {
+        target.style.setProperty('--reveal-order', String(Math.min(order, 5)));
+        target.classList.add('is-revealed');
+        revealObserver.unobserve(target);
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+  );
+  revealTargets.forEach((target) => revealObserver.observe(target));
+  document.documentElement.classList.add('reveal-ready');
+}
+
 // Pause control for the looping hero animations (WCAG 2.2.2), remembered per visitor.
 const motionToggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
 if (motionToggle) {
