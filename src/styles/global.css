@@ -1173,6 +1173,53 @@ h2 {
   color: #fff;
 }
 
+/* 404 page */
+.not-found-header {
+  width: min(1200px, calc(100% - 40px));
+  margin-inline: auto;
+  padding: 24px 0;
+}
+.not-found {
+  position: relative;
+  /* Flex, not grid: a grid track would size to the longest line and get clipped on phones. */
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 90px);
+  min-height: calc(100dvh - 90px);
+  padding: 48px 0 96px;
+  overflow: hidden;
+  text-align: center;
+}
+.not-found-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.not-found h1 {
+  font-size: clamp(2.5rem, 6.4vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  max-width: 13ch;
+}
+/* Keep "off-screen." whole instead of breaking at the hyphen. */
+.not-found h1 em {
+  white-space: nowrap;
+}
+.not-found-lead {
+  max-width: 46ch;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+.not-found .shape-ring {
+  top: 40px;
+}
+.not-found .shape-pill {
+  top: auto;
+  bottom: 120px;
+}
+
 /* Dialog */
 #project-dialog {
   width: min(560px, calc(100% - 32px));

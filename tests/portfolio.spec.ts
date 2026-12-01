@@ -182,6 +182,20 @@ test('content stays visible with reduced motion', async ({ page }) => {
   expect(await card.evaluate((element) => getComputedStyle(element).opacity)).toBe('1');
 });
 
+test('unknown addresses show a 404 page that leads back home', async ({ page }) => {
+  const response = await page.goto('/this-page-does-not-exist');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('off-screen');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+  await page.getByRole('link', { name: /Back to home/ }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('frontend developer');
+});
+
 test('the mobile menu opens, navigates and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   // The label switches between "Open menu" and "Close menu" with the menu state.
