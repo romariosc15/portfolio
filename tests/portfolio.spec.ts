@@ -68,7 +68,10 @@ test('project dialogs trap focus, close with Escape, and restore focus', async (
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
-  await page.getByRole('button', { name: /Dolor UI Kit/ }).click();
+  // Every current project has a repository, so drop one to cover a project without it.
+  const ranti = page.getByRole('button', { name: /Ranti Store/ });
+  await ranti.evaluate((button) => button.removeAttribute('data-url'));
+  await ranti.click();
   // Without a repository the anchor has no href, so match its text rather than the link role.
   await expect(page.getByRole('dialog').getByText('View repository')).toBeHidden();
   await page.getByRole('button', { name: 'Close project details' }).click();
@@ -114,9 +117,10 @@ test('short mouse drags move the project rail one project without opening it', a
     await page.mouse.move(x + distance, y, { steps: 6 });
     await page.mouse.up();
   };
-  // Far less than half a card: it must move on instead of springing back.
+  // Far less than half a card: it must move on instead of springing back. On wide screens
+  // one step can already reach the end of the rail.
   await drag(-80);
-  await expect(current).toHaveText('2');
+  await expect(current).not.toHaveText('1');
   await expect(page.getByRole('dialog')).toBeHidden();
   await drag(80);
   await expect(current).toHaveText('1');

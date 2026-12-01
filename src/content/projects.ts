@@ -60,16 +60,4 @@ export const projects: Project[] = [
     alt: 'Ranti Store home page with a search bar, product categories, a laptop sale banner and promotions for Yape payments and free shipping.',
     repository: 'https://github.com/romariosc15/ranti-store',
   },
-  // Sample project for reviewing the layout. Replace it with real work.
-  {
-    id: 'sample-components',
-    title: 'Dolor UI Kit',
-    year: '2023',
-    category: 'Design system',
-    description:
-      'Sample project. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
-    tools: ['Vue', 'Storybook', 'Accessibility'],
-    sample: true,
-    tone: 'green',
-  },
 ];

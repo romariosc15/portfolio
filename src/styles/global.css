@@ -11,7 +11,9 @@
   --on-dark-muted: #b9b3c4;
   --accent: #2f4fe8;
   --accent-light: #9db0ff;
-  --serif: 'Playfair Display', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --serif:
+    'Playfair Display Variable', 'Playfair Display', 'Iowan Old Style', 'Palatino Linotype',
+    Palatino, Georgia, serif;
   --radius: 28px;
   font-family: 'Instrument Sans Variable', 'Segoe UI', Arial, sans-serif;
   background: var(--bg);
