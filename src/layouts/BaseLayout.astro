@@ -5,13 +5,21 @@ import '@fontsource-variable/playfair-display/wght-italic.css';
 import '../styles/global.css';
 import { courses, education, profile, stack } from '../content/profile';
 
-const title = 'Jaime Sarmiento · Frontend developer';
-const description =
-  'Jaime Sarmiento is a frontend developer in Ilo, Peru, building accessible products with Vue, Nuxt and TypeScript for remote teams. Experience, projects and certifications.';
+interface Props {
+  title?: string;
+  description?: string;
+  /** False for utility pages such as 404: never indexed, no canonical URL or profile data. */
+  indexable?: boolean;
+}
+const {
+  title = 'Jaime Sarmiento · Frontend developer',
+  description = 'Jaime Sarmiento is a frontend developer in Ilo, Peru, building accessible products with Vue, Nuxt and TypeScript for remote teams. Experience, projects and certifications.',
+  indexable = true,
+} = Astro.props;
 
 // Absolute URLs exist only when SITE_URL is set at build time (see astro.config.mjs).
 const site = Astro.site;
-const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const canonical = site && indexable ? new URL(Astro.url.pathname, site).href : undefined;
 const ogImage = site ? new URL('/og-image.png', site).href : undefined;
 
 // Structured data so search engines can show the person behind the portfolio.
@@ -49,6 +57,7 @@ const person = {
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
     {!site && <meta name="robots" content="noindex, nofollow" />}
+    {site && !indexable && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#faf8f5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -77,7 +86,7 @@ const person = {
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
 
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    {indexable && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
   <body>
     <a class="skip-link" href="#content">

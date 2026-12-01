@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers static assets: the Astro build in ./dist, with no Worker script.
+  // See "Deployment" in README.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jaime-sarmiento-portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with a 404 status.
+    "not_found_handling": "404-page",
+  },
+  // SITE_URL is a build variable (Workers Builds settings), not a runtime one: Astro reads it
+  // while building to generate the canonical URL, social cards, robots.txt and sitemap.xml.
+}

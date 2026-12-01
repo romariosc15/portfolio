@@ -37,11 +37,13 @@ Quality tools are development-only dependencies. The `minimatch` override uses a
 
 - `src/layouts/BaseLayout.astro`: document metadata, social cards, structured data, fonts and global styles.
 - `src/pages/index.astro`: page composition.
+- `src/pages/404.astro`: not-found page (never indexed) with links back home and to the projects.
 - `src/pages/robots.txt.ts` and `src/pages/sitemap.xml.ts`: crawling rules and sitemap, based on `SITE_URL`.
 - `src/components/`: header, hero, highlights, experience, work, project card and dialog, capabilities, education and contact.
 - `src/scripts/interactions.ts`: header state, animation pause control, mobile menu, experience highlighting, project carousel, project dialog and local time.
 - `src/styles/global.css`: shared native CSS.
 - `tests/portfolio.spec.ts`: production browser checks.
+- `wrangler.jsonc` and `public/_headers`: Cloudflare Workers static assets configuration and response headers.
 
 ## Layout and interactions
 
@@ -68,7 +70,7 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 ## Before publication
 
-Review the copy and confirm the current employment information. The Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public. Hosting and deployment are not configured.
+Review the copy and confirm the current employment information. The Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public. Deployment is prepared for Cloudflare (see below) but has not been run.
 
 ## Search engines and social previews
 
@@ -78,4 +80,33 @@ Build with the public address to publish:
 SITE_URL=https://your-domain.example npm run build
 ```
 
-With `SITE_URL`, the page gets a canonical URL, Open Graph and Twitter card tags with `og-image.png`, and `robots.txt` allows crawling and points to `sitemap.xml`. Without it, as in local and preview builds, the page sends `noindex, nofollow` and `robots.txt` disallows crawling. Both builds include the title, description and `Person` structured data (JSON-LD) with profiles and certifications.
+With `SITE_URL`, the page gets a canonical URL, Open Graph and Twitter card tags with `og-image.png`, and `robots.txt` allows crawling and points to `sitemap.xml`. Without it, as in local and preview builds, the page sends `noindex, nofollow` and `robots.txt` disallows crawling. Both builds include the title, description and `Person` structured data (JSON-LD) with profiles and certifications. The 404 page is never indexed.
+
+## Deployment (Cloudflare Workers)
+
+The site is static, so it runs on Cloudflare Workers static assets with no Worker script. `wrangler.jsonc` serves `./dist` and answers unknown paths with `404.html` and a 404 status. `public/_headers` adds the security headers (Content-Security-Policy, HSTS, `nosniff`, Referrer-Policy, Permissions-Policy, COOP) and a one-year cache for the fingerprinted files in `/_astro/`.
+
+Try the production behavior locally, including headers and the 404 page:
+
+```sh
+npm run preview:cloudflare
+```
+
+### Continuous deployment with Workers Builds
+
+Publishing stays outside the GitHub CI workflow, which only verifies. Cloudflare builds and deploys on its side:
+
+1. In the Cloudflare dashboard, open **Workers & Pages → Create → Import a repository** and choose `romariosc15/portfolio`.
+2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. The Node version comes from `.node-version`.
+3. Under **Build variables**, set `SITE_URL` to the final address, such as `https://jaimesarmiento.dev`. Leave it unset while testing on the `workers.dev` address, so the preview is not indexed.
+4. After the domain is on Cloudflare, add it under the Worker's **Settings → Domains & Routes → Custom domain**.
+
+Every merge to `main` then deploys. `npm run deploy` deploys from a local machine after `npx wrangler login`.
+
+### Web Analytics
+
+Enable Cloudflare Web Analytics for the domain from the dashboard after the first deployment. It uses no cookies, so the site needs no consent banner. The Content-Security-Policy already allows its beacon (`static.cloudflareinsights.com` and `cloudflareinsights.com`). If the dashboard offers a JavaScript snippet instead of automatic setup, add it to `src/layouts/BaseLayout.astro`.
+
+### After launch
+
+Submit `sitemap.xml` in Google Search Console, check the link preview with LinkedIn Post Inspector, and add the address to the LinkedIn and GitHub profiles and to this repository's website field.
