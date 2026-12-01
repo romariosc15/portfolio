@@ -6,3 +6,4 @@ dist/
 preview-*.jpg
 playwright-report/
 test-results/
+.wrangler/

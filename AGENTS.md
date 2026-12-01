@@ -11,7 +11,7 @@
 - Run the relevant Playwright tests when behavior changes; `npm run verify` runs the complete verification sequence against a production build.
 - Keep tests focused on user behavior and regressions. Do not add unit tests that only repeat static markup or implementation details.
 - Browser tests use port 4322. Preserve the local development preview on port 4321.
-- Keep the CI workflow limited to verification. Publishing remains a separate action.
+- Keep the CI workflow limited to verification. Publishing remains a separate action, done by Cloudflare Workers Builds or `npm run deploy`; never deploy without an explicit request.
 
 ## Commits and branches
 
