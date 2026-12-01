@@ -12,3 +12,13 @@
 - Keep tests focused on user behavior and regressions. Do not add unit tests that only repeat static markup or implementation details.
 - Browser tests use port 4322. Preserve the local development preview on port 4321.
 - Keep the CI workflow limited to verification. Publishing remains a separate action.
+
+## Commits and branches
+
+- Write commit messages as Conventional Commits: `<type>: <description>`, with an optional body that explains why the change is needed.
+- Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `style`, `build`, `ci`, `chore`, `revert`.
+- Description: English, imperative mood, lowercase, no trailing period, at most 100 characters in the header. For example: `feat: add a project carousel`, `fix: keep hidden elements hidden`.
+- A scope is optional and only for a clearly separate area, such as `ci` or `deps`: `chore(deps): update astro`.
+- Mark breaking changes with `!` after the type and explain them in the body with `BREAKING CHANGE:`.
+- Name branches `<type>/<short-kebab-case-description>`, using the type of the main commit, such as `feat/scroll-reveal` or `docs/commit-conventions`.
+- Work in short-lived branches created from an up-to-date `main` and merge them through pull requests.
