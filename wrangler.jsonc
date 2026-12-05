@@ -9,6 +9,9 @@
     // Unknown paths get dist/404.html with a 404 status.
     "not_found_handling": "404-page",
   },
+  // Workers Builds runs `wrangler preview` for branches other than main, and that command needs
+  // this block. It stays empty: previews use the same static assets and need no extra bindings.
+  "previews": {},
   // SITE_URL is a build variable (Workers Builds settings), not a runtime one: Astro reads it
   // while building to generate the canonical URL, social cards, robots.txt and sitemap.xml.
 }
