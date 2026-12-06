@@ -2,7 +2,7 @@ export const profile = {
   name: 'Jaime Sarmiento',
   firstName: 'Jaime',
   role: 'Frontend developer',
-  email: 'romariosc15@outlook.com',
+  email: 'hello@jaimesarmiento.dev',
   github: 'https://github.com/romariosc15',
   linkedin: 'https://www.linkedin.com/in/romariosarmiento/',
   city: 'Ilo, Peru',

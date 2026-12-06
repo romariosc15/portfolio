@@ -60,7 +60,7 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 - `src/content/profile.ts`: CV information, highlights, skills, education, languages and contact details.
 - `src/content/profile.ts` also holds the courses and certifications, taken from LinkedIn.
-- `src/content/projects.ts`: Chapa11, Inti Reserve and Ranti Store, all in development, with screenshots of the running apps. A project can still be flagged `sample: true`, which labels its card “Sample”.
+- `src/content/projects.ts`: Ranti Store, Inti Reserve and Chapa11, in carousel order, all in development, with screenshots of the running apps. A project can still be flagged `sample: true`, which labels its card “Sample”.
 - `public/og-image.png`: the 1200×630 social preview image.
 - `public/Jaime_Sarmiento_CV_EN_2026.pdf`: the original English CV supplied by the user.
 
@@ -70,7 +70,9 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 ## Before publication
 
-Review the copy and confirm the current employment information. The Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public. Deployment is prepared for Cloudflare (see below) but has not been run.
+Review the copy and confirm the current employment information. The Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public. The site is deployed on Cloudflare Workers at https://jaime-sarmiento-portfolio.romariosc15.workers.dev until the jaimesarmiento.dev domain is connected.
+
+The contact address `hello@jaimesarmiento.dev` only works once the domain is on Cloudflare and Email Routing forwards it to a real inbox. Set that up before merging a change that publishes this address.
 
 ## Search engines and social previews
 
