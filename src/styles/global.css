@@ -537,20 +537,14 @@ h2 {
   background: var(--dark);
   color: #fff;
 }
-/* Striped dividers: one at the top of each band, and one at the bottom of Work, which is
-   followed by the plain Education section. Never place a dark band right after Work, or its
-   top stripe would stack with this bottom one into a double divider. */
-.band-dark::before,
-.band-stripes::before,
-.band-stripes::after {
+/* One striped divider at the top of each dark band. Dark bands alternate with light sections
+   (highlights, work, contact), so two dividers never stack. */
+.band-dark::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
   height: 14px;
   background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, #fff 10px 20px);
-}
-.band-stripes::after {
-  inset: auto 0 0;
 }
 
 /* Highlights */
@@ -731,9 +725,6 @@ h2 {
 }
 
 /* Work */
-.work {
-  background: #f1ede7;
-}
 .project-rail {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -965,6 +956,23 @@ h2 {
   border-radius: inherit;
   background: var(--accent);
   transition: width 0.3s ease;
+}
+/* Carousel controls on the dark Work band: light buttons and a light progress fill. */
+.band-dark .carousel-button {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+.band-dark .carousel-button:disabled {
+  border-color: var(--dark-line);
+  background: transparent;
+  color: var(--on-dark-muted);
+}
+.band-dark .carousel-progress {
+  background: var(--dark-line);
+}
+.band-dark .carousel-progress span {
+  background: var(--accent-light);
 }
 
 /* Education */
