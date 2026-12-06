@@ -15,6 +15,8 @@ export interface Project {
   image?: ImageMetadata;
   alt?: string;
   repository?: string;
+  /** Public address of a running deployment, shown as "View live demo". */
+  demo?: string;
 }
 
 // Carousel order: Ranti Store, Inti Reserve, then Chapa11.
@@ -32,6 +34,7 @@ export const projects: Project[] = [
     image: rantiHome,
     alt: 'Ranti Store home page with a search bar, product categories, a laptop sale banner and promotions for Yape payments and free shipping.',
     repository: 'https://github.com/romariosc15/ranti-store',
+    demo: 'https://ranti.jaimesarmiento.dev',
   },
   {
     id: 'inti-reserve',
