@@ -72,7 +72,7 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 Review the copy and confirm the current employment information. The Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public. The site is deployed on Cloudflare Workers at https://jaime-sarmiento-portfolio.romariosc15.workers.dev until the jaimesarmiento.dev domain is connected.
 
-The contact address `hola@jaimesarmiento.dev` only works once the domain is on Cloudflare and Email Routing forwards it to a real inbox. Set that up before merging a change that publishes this address.
+The contact address `hello@jaimesarmiento.dev` only works once the domain is on Cloudflare and Email Routing forwards it to a real inbox. Set that up before merging a change that publishes this address.
 
 ## Search engines and social previews
 

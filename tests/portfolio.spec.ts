@@ -22,9 +22,9 @@ test('section links resolve and the CV is available', async ({ page, request }) 
 
 test('the contact section lists email, profiles, city and time zone', async ({ page }) => {
   const contact = page.locator('#contact');
-  await expect(contact.getByRole('link', { name: /hola@jaimesarmiento\.dev/ })).toHaveAttribute(
+  await expect(contact.getByRole('link', { name: /hello@jaimesarmiento\.dev/ })).toHaveAttribute(
     'href',
-    'mailto:hola@jaimesarmiento.dev',
+    'mailto:hello@jaimesarmiento.dev',
   );
   await expect(contact.getByRole('link', { name: /romariosarmiento/ })).toBeVisible();
   await expect(contact.getByRole('link', { name: /@romariosc15/ })).toBeVisible();
