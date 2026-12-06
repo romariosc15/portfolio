@@ -497,7 +497,6 @@ h2 {
       .timeline-item,
       .project-rail,
       .work-footer,
-      .capability-card,
       .edu-card,
       .contact .eyebrow,
       .contact-title,
@@ -538,15 +537,20 @@ h2 {
   background: var(--dark);
   color: #fff;
 }
-/* One striped divider at the top of each band. The band after Work brings its own,
-   so Work must not add a bottom stripe or the two stack into a double divider. */
+/* Striped dividers: one at the top of each band, and one at the bottom of Work, which is
+   followed by the plain Education section. Never place a dark band right after Work, or its
+   top stripe would stack with this bottom one into a double divider. */
 .band-dark::before,
-.band-stripes::before {
+.band-stripes::before,
+.band-stripes::after {
   content: '';
   position: absolute;
   inset: 0 0 auto;
   height: 14px;
   background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, #fff 10px 20px);
+}
+.band-stripes::after {
+  inset: auto 0 0;
 }
 
 /* Highlights */
@@ -963,49 +967,6 @@ h2 {
   transition: width 0.3s ease;
 }
 
-/* Capabilities */
-.capability-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.capability-card {
-  padding: 28px;
-  border-radius: 22px;
-  background: var(--dark-2);
-  border: 1px solid var(--dark-line);
-  transition: border-color 0.2s ease;
-}
-.capability-card:hover {
-  border-color: #ffffff3d;
-}
-.capability-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  background: var(--tone);
-  color: var(--on-tone);
-  margin-bottom: 40px;
-}
-.capability-icon svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.capability-card h3 {
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
-}
-.capability-card p {
-  margin-top: 6px;
-  color: var(--on-dark-muted);
-  font-size: 0.95rem;
-}
-
 /* Education */
 .education {
   padding: 120px 0;
@@ -1269,7 +1230,6 @@ h2 {
   .stat-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .capability-grid,
   .contact-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1355,7 +1315,6 @@ h2 {
     display: none;
   }
   .stat-grid,
-  .capability-grid,
   .contact-grid,
   .education-grid {
     grid-template-columns: 1fr;

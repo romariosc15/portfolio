@@ -10,7 +10,7 @@ test('section links resolve and the CV is available', async ({ page, request }) 
     .locator('a[href^="#"]')
     .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute('href')!.slice(1)))]);
   for (const id of fragments) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
-  for (const id of ['home', 'experience', 'work', 'skills', 'education', 'contact'])
+  for (const id of ['home', 'experience', 'work', 'education', 'contact'])
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   const cvURL = await page.getByRole('link', { name: /Download CV/ }).getAttribute('href');
   expect(cvURL).toBeTruthy();
@@ -33,16 +33,20 @@ test('the contact section lists email, profiles, city and time zone', async ({ p
   await expect(contact.locator('[data-local-time]')).toHaveText(/\d{1,2}:\d{2}/);
 });
 
-test('scrolling through experience highlights the role in view', async ({ page }) => {
+test('scrolling through experience highlights the role being read', async ({ page }) => {
   const jobs = page.locator('[data-job]');
   await expect(jobs.first()).toHaveClass(/is-active/);
-  await jobs.nth(2).scrollIntoViewIfNeeded();
-  await page.evaluate(() => {
-    const job = document.querySelectorAll('[data-job]')[2] as HTMLElement;
-    window.scrollTo({ top: job.offsetTop - innerHeight / 2 + 40, behavior: 'instant' });
-  });
-  await expect(jobs.nth(2)).toHaveClass(/is-active/);
-  await expect(jobs.first()).not.toHaveClass(/is-active/);
+  // Bring each role's top just above the middle of the screen: that role must be the active
+  // one, including the last, which an earlier version never reached.
+  const count = await jobs.count();
+  for (const index of [2, count - 1]) {
+    await jobs.nth(index).evaluate((job) => {
+      const top = job.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top - window.innerHeight * 0.45, behavior: 'instant' });
+    });
+    await expect(jobs.nth(index)).toHaveClass(/is-active/);
+    await expect(page.locator('[data-job].is-active')).toHaveCount(1);
+  }
 });
 
 test('project dialogs trap focus, close with Escape, and restore focus', async ({ page }) => {

@@ -19,7 +19,6 @@ const revealTargets = [
       '.timeline-item',
       '.project-rail',
       '.work-footer',
-      '.capability-card',
       '.edu-card',
       '.contact .eyebrow',
       '.contact-title',
@@ -135,7 +134,7 @@ if (navSections.length) {
   updateNav();
 }
 
-// Experience: highlight the role nearest the middle of the viewport.
+// Experience: highlight the role being read.
 const jobs = [...document.querySelectorAll<HTMLElement>('[data-job]')];
 const focusPanel = document.querySelector<HTMLElement>('[data-experience-focus]');
 if (jobs.length && focusPanel) {
@@ -153,31 +152,29 @@ if (jobs.length && focusPanel) {
       .querySelectorAll('.focus-dots i')
       .forEach((dot, index) => dot.classList.toggle('is-on', index === step));
   };
-  // Several roles can touch the middle band at once, so pick the one closest to the center.
-  const activateCentered = () => {
-    const middle = window.innerHeight / 2;
-    let closest = jobs[0];
-    let closestDistance = Infinity;
+  // The active role is the last one whose top has reached the reading line, 55% down the
+  // viewport. It is recomputed on every scroll frame: an IntersectionObserver on a middle band
+  // only fired when a role entered it, so the highlight lagged a role behind and never
+  // reached the last one.
+  let activeJob: HTMLElement | null = null;
+  const updateActiveJob = () => {
+    const readingLine = window.innerHeight * 0.55;
+    let current = jobs[0];
     for (const job of jobs) {
-      const { top, bottom } = job.getBoundingClientRect();
-      const distance =
-        top <= middle && bottom >= middle
-          ? 0
-          : Math.min(Math.abs(top - middle), Math.abs(bottom - middle));
-      if (distance < closestDistance) {
-        closest = job;
-        closestDistance = distance;
-      }
+      if (job.getBoundingClientRect().top <= readingLine) current = job;
     }
-    activate(closest);
+    if (current === activeJob) return;
+    activeJob = current;
+    activate(current);
   };
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) activateCentered();
-    },
-    { rootMargin: '-45% 0px -45% 0px' },
-  );
-  jobs.forEach((job) => observer.observe(job));
+  let jobFrame = 0;
+  const scheduleJobUpdate = () => {
+    cancelAnimationFrame(jobFrame);
+    jobFrame = requestAnimationFrame(updateActiveJob);
+  };
+  window.addEventListener('scroll', scheduleJobUpdate, { passive: true });
+  window.addEventListener('resize', scheduleJobUpdate);
+  updateActiveJob();
 }
 
 // Project carousel: buttons, counter and progress on top of the native scroll-snap rail.
