@@ -17,20 +17,21 @@ export interface Project {
   repository?: string;
 }
 
+// Carousel order: Ranti Store, Inti Reserve, then Chapa11.
 export const projects: Project[] = [
   {
-    id: 'chapa11',
-    title: 'Chapa11',
+    id: 'ranti-store',
+    title: 'Ranti Store',
     year: '2026',
-    category: 'Football mini-games',
+    category: 'E-commerce',
     description:
-      'A personal project in development: football mini-games covering international and Peruvian football. Adivina is the first game: identify a player from clues, with a custom API and progress saved in PostgreSQL.',
-    tools: ['Next.js', 'TypeScript', 'Express', 'PostgreSQL'],
+      'A project in development: an online technology store for Peru and Latin America, with a product catalog, an admin panel with analytics and a read-only demo role. Server-rendered and cached on Cloudflare Workers, secured with Supabase row-level security, and tested for SEO and WCAG 2.2 AA accessibility.',
+    tools: ['Nuxt', 'Vue', 'TypeScript', 'Supabase', 'Cloudflare Workers'],
     sample: false,
-    tone: 'violet',
-    image: chapaGame,
-    alt: 'Chapa11 Adivina el jugador daily challenge, with the first clue, a player search field and four optional clues to unlock.',
-    repository: 'https://github.com/romariosc15/chapa-11',
+    tone: 'blue',
+    image: rantiHome,
+    alt: 'Ranti Store home page with a search bar, product categories, a laptop sale banner and promotions for Yape payments and free shipping.',
+    repository: 'https://github.com/romariosc15/ranti-store',
   },
   {
     id: 'inti-reserve',
@@ -47,17 +48,17 @@ export const projects: Project[] = [
     repository: 'https://github.com/romariosc15/inti-reserve',
   },
   {
-    id: 'ranti-store',
-    title: 'Ranti Store',
+    id: 'chapa11',
+    title: 'Chapa11',
     year: '2026',
-    category: 'E-commerce',
+    category: 'Football mini-games',
     description:
-      'A project in development: an online technology store for Peru and Latin America, with a product catalog, an admin panel with analytics and a read-only demo role. Server-rendered and cached on Cloudflare Workers, secured with Supabase row-level security, and tested for SEO and WCAG 2.2 AA accessibility.',
-    tools: ['Nuxt', 'Vue', 'TypeScript', 'Supabase', 'Cloudflare Workers'],
+      'A personal project in development: football mini-games covering international and Peruvian football. Adivina is the first game: identify a player from clues, with a custom API and progress saved in PostgreSQL.',
+    tools: ['Next.js', 'TypeScript', 'Express', 'PostgreSQL'],
     sample: false,
-    tone: 'blue',
-    image: rantiHome,
-    alt: 'Ranti Store home page with a search bar, product categories, a laptop sale banner and promotions for Yape payments and free shipping.',
-    repository: 'https://github.com/romariosc15/ranti-store',
+    tone: 'violet',
+    image: chapaGame,
+    alt: 'Chapa11 Adivina el jugador daily challenge, with the first clue, a player search field and four optional clues to unlock.',
+    repository: 'https://github.com/romariosc15/chapa-11',
   },
 ];
