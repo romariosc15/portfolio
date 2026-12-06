@@ -55,6 +55,8 @@ test('project dialogs trap focus, close with Escape, and restore focus', async (
     'href',
     'https://github.com/romariosc15/chapa-11',
   );
+  // Chapa11 has no live demo, so only the repository link shows.
+  await expect(dialog.getByText('View live demo')).toBeHidden();
   for (let step = 0; step < 4; step++) {
     await page.keyboard.press('Tab');
     expect(
@@ -68,8 +70,16 @@ test('project dialogs trap focus, close with Escape, and restore focus', async (
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
-  // Every current project has a repository, so drop one to cover a project without it.
+  // Ranti Store links to its live demo as well as its repository.
   const ranti = page.getByRole('button', { name: /Ranti Store/ });
+  await ranti.click();
+  await expect(page.getByRole('link', { name: /View live demo/ })).toHaveAttribute(
+    'href',
+    'https://ranti.jaimesarmiento.dev',
+  );
+  await expect(page.getByRole('link', { name: /View repository/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  // Every current project has a repository, so drop one to cover a project without it.
   await ranti.evaluate((button) => button.removeAttribute('data-url'));
   await ranti.click();
   // Without a repository the anchor has no href, so match its text rather than the link role.

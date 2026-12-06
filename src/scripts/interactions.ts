@@ -386,10 +386,15 @@ if (dialog) {
       dialog.querySelector('[data-dialog-description]')!.textContent =
         button.dataset.description || '';
       dialog.querySelector('[data-dialog-tools]')!.textContent = button.dataset.tools || '';
-      const link = dialog.querySelector<HTMLAnchorElement>('[data-dialog-link]')!;
-      link.hidden = !button.dataset.url;
-      if (button.dataset.url) link.href = button.dataset.url;
-      else link.removeAttribute('href');
+      // Each link shows only when the project has that address.
+      const setLink = (selector: string, url: string | undefined) => {
+        const link = dialog.querySelector<HTMLAnchorElement>(selector)!;
+        link.hidden = !url;
+        if (url) link.href = url;
+        else link.removeAttribute('href');
+      };
+      setLink('[data-dialog-demo]', button.dataset.demo);
+      setLink('[data-dialog-link]', button.dataset.url);
       dialog.showModal();
     }),
   );

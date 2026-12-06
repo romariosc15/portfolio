@@ -19,6 +19,7 @@ const { project } = Astro.props;
     data-description={project.description}
     data-tools={project.tools.join(' · ')}
     data-url={project.repository}
+    data-demo={project.demo}
   >
     <span class="project-cover">
       {project.image ? (
