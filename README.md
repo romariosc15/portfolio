@@ -1,6 +1,6 @@
 # Jaime Sarmiento’s portfolio
 
-A local portfolio for Jaime Sarmiento. Built with static Astro pages, locally hosted Instrument Sans, native CSS and a small interaction script. All source identifiers, comments, documentation and interface copy use English.
+The portfolio of Jaime Sarmiento, published at https://jaimesarmiento.dev. Built with static Astro pages, self-hosted Instrument Sans and Playfair Display, native CSS and a small interaction script. All source identifiers, comments, documentation and interface copy use English.
 
 ## Development
 
@@ -29,7 +29,7 @@ Tests start their own preview server with `npm run preview:test` at `http://127.
 
 Failure screenshots, traces and the HTML report are written to ignored `test-results/` and `playwright-report/` directories. Use `npx playwright show-report` to inspect the latest report.
 
-`.github/workflows/ci.yml` runs `npm run verify` on pushes and pull requests and uploads test diagnostics on failure. It is ready for a GitHub repository; it has not been run remotely and does not publish the site.
+`.github/workflows/ci.yml` runs `npm run verify` on pushes and pull requests and uploads test diagnostics on failure. It does not publish the site. The "Protect main" ruleset requires its `verify` check, so changes reach `main` only through pull requests that pass it.
 
 Quality tools are development-only dependencies. The `minimatch` override uses a patched version for the lint toolchain while upstream packages still request releases affected by [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249).
 
@@ -62,17 +62,22 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 - `src/content/profile.ts` also holds the courses and certifications, taken from LinkedIn.
 - `src/content/projects.ts`: Ranti Store, Inti Reserve and Chapa11, in carousel order, all in development, with screenshots of the running apps. A project can still be flagged `sample: true`, which labels its card “Sample”.
 - `public/og-image.png`: the 1200×630 social preview image.
-- `public/Jaime_Sarmiento_CV_EN_2026.pdf`: the original English CV supplied by the user.
+- `public/Jaime_Sarmiento_CV_EN_2026.pdf`: the English CV supplied by the user, with only its email changed to `hello@jaimesarmiento.dev`.
 
 ## Section anchors
 
 `#home`, `#content`, `#experience`, `#work`, `#skills`, `#education` and `#contact`.
 
-## Before publication
+## Publication
 
-Review the copy and confirm the current employment information. The Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public. The site is deployed on Cloudflare Workers at https://jaime-sarmiento-portfolio.romariosc15.workers.dev until the jaimesarmiento.dev domain is connected.
+The site is live at https://jaimesarmiento.dev, deployed by Cloudflare Workers Builds on every merge to `main`.
 
-The contact address `hello@jaimesarmiento.dev` only works once the domain is on Cloudflare and Email Routing forwards it to a real inbox. Set that up before merging a change that publishes this address.
+- `www.jaimesarmiento.dev` redirects to the root domain with a 301 (a Cloudflare Redirect Rule).
+- `hello@jaimesarmiento.dev` is received by Cloudflare Email Routing and forwarded to a private inbox; it cannot send mail.
+- The `*.workers.dev` addresses are turned off in `wrangler.jsonc`, so the site exists only at its domain.
+- The site is registered in Google Search Console with `sitemap.xml`.
+
+Still to do: the Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public.
 
 ## Search engines and social previews
 
@@ -100,8 +105,8 @@ Publishing stays outside the GitHub CI workflow, which only verifies. Cloudflare
 
 1. In the Cloudflare dashboard, open **Workers & Pages → Create → Import a repository** and choose `romariosc15/portfolio`.
 2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. The Node version comes from `.node-version`.
-3. Under **Build variables**, set `SITE_URL` to the final address, such as `https://jaimesarmiento.dev`. Leave it unset while testing on the `workers.dev` address, so the preview is not indexed.
-4. After the domain is on Cloudflare, add it under the Worker's **Settings → Domains & Routes → Custom domain**.
+3. Under **Settings → Builds → Variables and secrets** (the Production build tab), `SITE_URL` is set to `https://jaimesarmiento.dev`. Preview builds of other branches leave it unset, so they are never indexed.
+4. The domain is attached under the Worker's **Settings → Domains & Routes → Custom domain**.
 
 Every merge to `main` then deploys. `npm run deploy` deploys from a local machine after `npx wrangler login`.
 
@@ -111,4 +116,4 @@ Enable Cloudflare Web Analytics for the domain from the dashboard after the firs
 
 ### After launch
 
-Submit `sitemap.xml` in Google Search Console, check the link preview with LinkedIn Post Inspector, and add the address to the LinkedIn and GitHub profiles and to this repository's website field.
+`sitemap.xml` is submitted in Google Search Console. Check the link preview with LinkedIn Post Inspector, and keep https://jaimesarmiento.dev in the LinkedIn and GitHub profiles and in this repository's website field.
