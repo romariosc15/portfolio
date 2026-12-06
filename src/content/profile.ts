@@ -109,45 +109,6 @@ export const highlights = [
   { value: '3', label: 'Personal products in progress', tone: 'coral' },
 ] as const;
 
-export const capabilities = [
-  {
-    title: 'Vue & Nuxt interfaces',
-    text: 'Accessible, responsive features in Vue 3 and Nuxt.js, from component to release.',
-    icon: 'layers',
-    tone: 'blue',
-  },
-  {
-    title: 'Framework migrations',
-    text: 'Moving codebases from Vue 2 to Vue 3 step by step, without stopping delivery.',
-    icon: 'arrow',
-    tone: 'yellow',
-  },
-  {
-    title: 'Testing & quality',
-    text: 'Unit tests with Jest, analytics tracking and reviews that keep releases calm.',
-    icon: 'check',
-    tone: 'green',
-  },
-  {
-    title: 'Design systems',
-    text: 'Building features inside microfrontends and shared component libraries.',
-    icon: 'grid',
-    tone: 'coral',
-  },
-  {
-    title: 'CI/CD & releases',
-    text: 'Pipelines and release cycles with Azure DevOps, Git and Docker.',
-    icon: 'rocket',
-    tone: 'violet',
-  },
-  {
-    title: 'Mentoring',
-    text: 'Onboarding new developers through pair programming and technical guidance.',
-    icon: 'people',
-    tone: 'blue',
-  },
-] as const;
-
 export const stack = [
   'Vue 3',
   'Nuxt.js',

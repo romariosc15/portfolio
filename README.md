@@ -39,7 +39,7 @@ Quality tools are development-only dependencies. The `minimatch` override uses a
 - `src/pages/index.astro`: page composition.
 - `src/pages/404.astro`: not-found page (never indexed) with links back home and to the projects.
 - `src/pages/robots.txt.ts` and `src/pages/sitemap.xml.ts`: crawling rules and sitemap, based on `SITE_URL`.
-- `src/components/`: header, hero, highlights, experience, work, project card and dialog, capabilities, education and contact.
+- `src/components/`: header, hero, highlights, experience, work, project card and dialog, education and contact.
 - `src/scripts/interactions.ts`: header state, animation pause control, mobile menu, experience highlighting, project carousel, project dialog and local time.
 - `src/styles/global.css`: shared native CSS.
 - `tests/portfolio.spec.ts`: production browser checks.
@@ -52,13 +52,13 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 - Fixed header with a pill navigation bar and a mobile menu disclosure (Escape closes it).
 - Hero with role, short introduction, contact and CV actions, and a technology marquee. A remembered "Pause animations" control stops the marquee and floating shapes (WCAG 2.2.2); with reduced motion nothing moves and the marquee wraps into a static list.
 - Highlights band with four color stat cards.
-- Experience timeline with a sticky panel that follows the role in view.
+- Experience timeline with a sticky panel that follows the role being read (the last role whose top passed 55% of the viewport).
 - A project carousel on a native scroll-snap rail, with previous/next buttons, a counter, a progress bar and mouse dragging; touch keeps native scrolling. Each card opens a detail dialog with focus restoration.
-- Skills band, education and learning cards, and a contact section with email, profiles, city, time zone and live local time.
+- Education and learning cards, and a contact section with email, profiles, city, time zone and live local time.
 
 ## Content
 
-- `src/content/profile.ts`: CV information, highlights, skills, education, languages and contact details.
+- `src/content/profile.ts`: CV information, highlights, technology stack, education, languages and contact details.
 - `src/content/profile.ts` also holds the courses and certifications, taken from LinkedIn.
 - `src/content/projects.ts`: Ranti Store, Inti Reserve and Chapa11, in carousel order, all in development, with screenshots of the running apps. A project can still be flagged `sample: true`, which labels its card “Sample”.
 - `public/og-image.png`: the 1200×630 social preview image.
@@ -66,7 +66,7 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 ## Section anchors
 
-`#home`, `#content`, `#experience`, `#work`, `#skills`, `#education` and `#contact`.
+`#home`, `#content`, `#experience`, `#work`, `#education` and `#contact`.
 
 ## Publication
 

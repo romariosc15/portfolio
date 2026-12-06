@@ -497,7 +497,6 @@ h2 {
       .timeline-item,
       .project-rail,
       .work-footer,
-      .capability-card,
       .edu-card,
       .contact .eyebrow,
       .contact-title,
@@ -538,10 +537,9 @@ h2 {
   background: var(--dark);
   color: #fff;
 }
-/* One striped divider at the top of each band. The band after Work brings its own,
-   so Work must not add a bottom stripe or the two stack into a double divider. */
-.band-dark::before,
-.band-stripes::before {
+/* One striped divider at the top of each dark band. Dark bands alternate with light sections
+   (highlights, work, contact), so two dividers never stack. */
+.band-dark::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
@@ -727,9 +725,6 @@ h2 {
 }
 
 /* Work */
-.work {
-  background: #f1ede7;
-}
 .project-rail {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -962,48 +957,22 @@ h2 {
   background: var(--accent);
   transition: width 0.3s ease;
 }
-
-/* Capabilities */
-.capability-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+/* Carousel controls on the dark Work band: light buttons and a light progress fill. */
+.band-dark .carousel-button {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
 }
-.capability-card {
-  padding: 28px;
-  border-radius: 22px;
-  background: var(--dark-2);
-  border: 1px solid var(--dark-line);
-  transition: border-color 0.2s ease;
-}
-.capability-card:hover {
-  border-color: #ffffff3d;
-}
-.capability-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  background: var(--tone);
-  color: var(--on-tone);
-  margin-bottom: 40px;
-}
-.capability-icon svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.capability-card h3 {
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
-}
-.capability-card p {
-  margin-top: 6px;
+.band-dark .carousel-button:disabled {
+  border-color: var(--dark-line);
+  background: transparent;
   color: var(--on-dark-muted);
-  font-size: 0.95rem;
+}
+.band-dark .carousel-progress {
+  background: var(--dark-line);
+}
+.band-dark .carousel-progress span {
+  background: var(--accent-light);
 }
 
 /* Education */
@@ -1269,7 +1238,6 @@ h2 {
   .stat-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .capability-grid,
   .contact-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1355,7 +1323,6 @@ h2 {
     display: none;
   }
   .stat-grid,
-  .capability-grid,
   .contact-grid,
   .education-grid {
     grid-template-columns: 1fr;
