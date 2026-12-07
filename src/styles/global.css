@@ -1122,7 +1122,11 @@ h2 {
 .contact-card a:hover {
   color: var(--accent-light);
 }
+/* Local time sits on its own quieter line under the time zone. */
 .local-time {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.92rem;
   font-weight: 400;
   color: var(--on-dark-muted);
 }
