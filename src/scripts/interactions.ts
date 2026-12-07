@@ -417,7 +417,7 @@ if (clock) {
     minute: '2-digit',
   });
   const tick = () => {
-    clock.textContent = `· ${format.format(new Date())} now`;
+    clock.textContent = `${format.format(new Date())} local time`;
     clock.hidden = false;
   };
   tick();

@@ -7,7 +7,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/romariosarmiento/',
   city: 'Ilo, Peru',
   timeZone: 'America/Lima',
-  timeZoneLabel: 'PET · UTC−5',
+  timeZoneLabel: 'PET, UTC−5',
   cv: '/Jaime_Sarmiento_CV_EN_2026.pdf',
   // Short status for the hero chip; the contact card adds the detail.
   availability: 'Open to frontend roles',
